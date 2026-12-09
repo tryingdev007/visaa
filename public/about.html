@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VISA WORLD methodology: data sources, visa categories, verification limits and database architecture.">
+  <meta name="theme-color" content="#04060d">
+  <title>About & Methodology — VISA WORLD</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-head">
+      <p class="eyebrow">Transparency first</p>
+      <h1>Data & methodology</h1>
+      <p>VISA WORLD is built to make visa rules explorable without pretending that open data is infallible. Here is exactly where the numbers come from, what is verified, and how the system can be updated.</p>
+    </header>
+
+    <div class="about-layout">
+      <aside class="about-toc glass">
+        <strong>On this page</strong>
+        <a href="#sources">Data sources</a>
+        <a href="#categories">Visa categories</a>
+        <a href="#verification">Verification & limits</a>
+        <a href="#updates">Updates & history</a>
+        <a href="#architecture">Database architecture</a>
+        <a href="#disclaimer">Disclaimer</a>
+      </aside>
+
+      <div class="about-content">
+        <section class="about-card glass" id="sources">
+          <h2>Data sources</h2>
+          <p>The interactive globe, statistics and rankings are calculated from a bundled snapshot of the <a href="https://github.com/visualpharm/visa-free-dataset" target="_blank" rel="noopener noreferrer">Passport Index dataset maintained fork</a>. The fork is based on <a href="https://github.com/ilyankou/passport-index-dataset" target="_blank" rel="noopener noreferrer">ilyankou/passport-index-dataset</a> and documents corrections from official consular and embassy sources. Original visa-requirement data comes from <a href="https://www.passportindex.org/" target="_blank" rel="noopener noreferrer">Passport Index</a>. Both are released under the MIT licence.</p>
+          <ul>
+            <li><strong>Coverage:</strong> <span id="coverageText">199 passports × 198 destinations</span>, including visa-free day allowances where published.</li>
+            <li><strong>Snapshot:</strong> <span id="snapshotText">loading…</span></li>
+            <li><strong>Country boundaries:</strong> Natural Earth 1:110m admin-0 GeoJSON, distributed with the <a href="https://github.com/vasturiano/globe.gl" target="_blank" rel="noopener noreferrer">Globe.gl</a> examples. Small island states may not have a clickable polygon at this resolution; every destination remains available on Explore.</li>
+            <li><strong>Country regions & centres:</strong> <a href="https://github.com/mledoze/countries" target="_blank" rel="noopener noreferrer">mledoze/world-countries</a>. Flags are generated from ISO 3166-1 alpha-2 codes.</li>
+            <li><strong>Official reference fallback:</strong> <a href="https://www.iatatravelcentre.com/world.php" target="_blank" rel="noopener noreferrer">IATA Travel Centre</a> (Timatic), the airline-industry reference for document requirements.</li>
+          </ul>
+        </section>
+
+        <section class="about-card glass" id="categories">
+          <h2>Visa categories</h2>
+          <p>Each passport–destination pair is classified independently. Numeric values in the dataset (for example, “90”) represent visa-free days and are counted as visa-free access.</p>
+          <div class="category-defs">
+            <div class="category-def"><i class="legend-dot" style="--c:#22c55e"></i><div><strong>Visa-free</strong><p>No visa is required for the recorded short stay. A numeric day count is shown when available.</p></div></div>
+            <div class="category-def"><i class="legend-dot" style="--c:#eab308"></i><div><strong>Visa on arrival</strong><p>A visa is obtained at the port of entry rather than in advance. It is counted as accessible without prior visa approval, but it is not visa-free.</p></div></div>
+            <div class="category-def"><i class="legend-dot" style="--c:#f97316"></i><div><strong>eVisa</strong><p>An electronic visa must be applied for and approved before travel. It is not included in the accessible-without-prior-visa ranking score.</p></div></div>
+            <div class="category-def"><i class="legend-dot" style="--c:#fb923c"></i><div><strong>eTA</strong><p>An electronic travel authorisation such as ESTA, eTA or an eVisitor. It is tracked separately from eVisa.</p></div></div>
+            <div class="category-def"><i class="legend-dot" style="--c:#ef4444"></i><div><strong>Visa required</strong><p>A traditional visa must be obtained from an embassy, consulate or visa centre before travel.</p></div>
+            <div class="category-def"><i class="legend-dot" style="--c:#9f1239"></i><div><strong>No admission</strong><p>The dataset records an entry ban or equivalent restriction. These cases are excluded from the visa-required card.</p></div></div>
+          </div>
+        </section>
+
+        <section class="about-card glass" id="verification">
+          <h2>Verification & limits</h2>
+          <p><strong>We do not invent visa-free access.</strong> Every number on VISA WORLD is calculated from the rule matrix currently loaded. If a rule is absent, it is displayed as “No data”, never assumed to be visa-free.</p>
+          <h3>What the dataset does not encode</h3>
+          <ul>
+            <li><strong>Passport validity:</strong> the source does not contain six-month/three-month validity rules. We display “Not verified” instead of inventing a rule.</li>
+            <li><strong>Document checklists:</strong> bank statements, invitations, return tickets and fees vary by traveller and consulate. Our application guidance is general and category-based.</li>
+            <li><strong>Conditional eligibility:</strong> residence permits, prior visas, direct-flight rules, airport restrictions and special passport types may change the outcome.</li>
+            <li><strong>Small territories:</strong> the dataset uses 199 passport/destination entities. Political status and recognition may differ between sources.</li>
+          </ul>
+          <h3>Verified versus unverified</h3>
+          <p>Unless a country dialog shows a specific verification date from the connected database, rules are marked <strong>“Not independently verified”</strong>. The dataset update date and our sync date are shown separately. An “official immigration portal” link is only shown where a stable government URL has been curated; other destinations link to IATA and are explicitly labelled as not curated.</p>
+        </section>
+
+        <section class="about-card glass" id="updates">
+          <h2>Updates & history</h2>
+          <p>The Visa Updates page is transcribed from the maintained dataset's <a href="https://github.com/visualpharm/visa-free-dataset#updates-log" target="_blank" rel="noopener noreferrer">public updates log</a>, which links to official government, consular and documented secondary sources. Each entry retains its effective date and source. Trial end dates are shown where published.</p>
+          <p>When Supabase is connected, the <code>visa_updates</code> table becomes the live source and new rows are appended without deleting historical changes. If Supabase is unavailable, the bundled sourced changelog remains available.</p>
+        </section>
+
+        <section class="about-card glass" id="architecture">
+          <h2>Database architecture</h2>
+          <p>VISA WORLD runs as a static HTML/CSS/JavaScript site with an optional Supabase (PostgreSQL) backend. The browser data adapter uses Supabase when credentials are present and the sourced local snapshot otherwise. This keeps the site functional while allowing a verified production database.</p>
+          <h3>Tables</h3>
+          <ul>
+            <li><code>visa_rules</code> — one row per passport/destination, with requirement, source URL, verification status and last-verified date.</li>
+            <li><code>visa_updates</code> — append-only policy history with effective dates and source URLs.</li>
+            <li><code>countries</code> — optional official immigration URLs and regional metadata.</li>
+          </ul>
+          <p>The complete schema with indexes and public read policies is in <code>/supabase/schema.sql</code>. A JavaScript-only sync script at <code>/scripts/sync-visa-data.mjs</code> imports the open CSV into Supabase and can be run on a schedule.</p>
+          <h3>Connect Supabase</h3>
+          <div class="code-block">1. Create a Supabase project and run supabase/schema.sql<br>2. Add your project URL and anon key to assets/js/config.js<br>3. Import data: node scripts/sync-visa-data.mjs<br>4. Optionally schedule the script and verify rows before publishing</div>
+          <p>Only the public anon key belongs in browser code. Keep the service-role key in the server-side sync environment and enforce the included read-only RLS policies.</p>
+        </section>
+
+        <section class="about-card glass" id="disclaimer">
+          <h2>Disclaimer</h2>
+          <p>VISA WORLD provides general travel information, not legal or immigration advice. Visa policies can change without notice and border officials make final admission decisions. Always verify entry rules, permitted stay, passport validity and health requirements with the destination's official government or embassy before booking travel.</p>
+          <p>Sources are credited for transparency; inclusion does not imply endorsement by those organisations.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/data.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      UI.mount("about");
+      VisaData.ready().then(function () {
+        var meta = VisaData.meta || {};
+        var passports = Object.keys(VisaData.state.rules).length;
+        var destinations = Object.keys(VisaData.state.countries).length - 1;
+        document.getElementById("coverageText").textContent = passports + " passports × " + destinations + " destinations (" + (passports * destinations).toLocaleString() + " directional rules)";
+        document.getElementById("snapshotText").textContent = "Dataset commit " + (meta.commit || "unknown").slice(0, 7) + " · updated " + UI.formatDate(meta.datasetDate) + " · bundled " + UI.formatDate(meta.retrievedAt);
+      });
+    });
+  </script>
+</body>
+</html>

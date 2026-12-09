@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track sourced visa policy changes: new visa-free agreements, eVisa rules and stay duration changes.">
+  <meta name="theme-color" content="#04060d">
+  <title>Visa Updates — VISA WORLD</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-head">
+      <p class="eyebrow">Policy change tracker</p>
+      <h1>Visa updates</h1>
+      <p>Historical immigration policy changes with effective dates and source links. New entries are appended — the history is never overwritten.</p>
+    </header>
+
+    <section class="filters glass" aria-label="Update filters">
+      <div class="field"><label class="field-label" for="updateNationality">Nationality / passport</label><select id="updateNationality"><option value="all">All nationalities</option></select></div>
+      <div class="field"><label class="field-label" for="updateDestination">Destination</label><select id="updateDestination"><option value="all">All destinations</option></select></div>
+      <div class="field"><label class="field-label" for="updateType">Update type</label><select id="updateType"><option value="all">All update types</option></select></div>
+      <div class="field"><label class="field-label" for="updateYear">Year of change</label><select id="updateYear"><option value="all">All years</option></select></div>
+      <div class="field" style="flex:0;min-width:auto;display:flex;align-items:flex-end"><button class="btn btn-ghost" id="resetUpdates" style="height:43px">Reset</button></div>
+    </section>
+
+    <div class="result-meta"><span id="updateCount">Loading updates…</span><span id="updateSource"></span></div>
+    <section class="updates-list" id="updatesList"><div class="empty-state glass">Loading policy changes…</div></section>
+  </main>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/data.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/updates.js"></script>
+</body>
+</html>

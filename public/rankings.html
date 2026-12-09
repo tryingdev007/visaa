@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare passports by the number of destinations accessible without obtaining a visa in advance.">
+  <meta name="theme-color" content="#04060d">
+  <title>Passport Rankings — VISA WORLD</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-head">
+      <p class="eyebrow">Global mobility index</p>
+      <h1>Passport rankings</h1>
+      <p>Every passport ranked by destinations accessible without a visa obtained in advance: visa-free travel plus visa on arrival. Calculated directly from the current rule matrix — no editorial scores.</p>
+    </header>
+
+    <section class="summary-grid">
+      <div class="summary-card glass gold"><span>Your global rank</span><strong id="rankPosition">—</strong><small id="rankOutOf">of 199 passports</small></div>
+      <div class="summary-card glass"><span>Accessible destinations</span><strong id="rankScore">—</strong><small>Visa-free + visa on arrival</small></div>
+      <div class="summary-card glass"><span>Visa-free</span><strong id="rankVisaFree" style="color:#6ee7a0">—</strong><small>No visa required</small></div>
+      <div class="summary-card glass"><span>Visa on arrival</span><strong id="rankVoa" style="color:#facc15">—</strong><small>Visa issued at entry</small></div>
+    </section>
+
+    <section class="filters glass">
+      <div class="field search-field"><label class="field-label" for="rankSearch">Find a passport</label><input id="rankSearch" type="search" placeholder="Search any nationality…" autocomplete="off"></div>
+      <div class="field"><label class="field-label" for="rankSort">Rank by</label><select id="rankSort"><option value="score">Accessible destinations</option><option value="visaFree">Visa-free only</option><option value="name">Passport name</option></select></div>
+      <div class="field" style="flex:0;min-width:auto;display:flex;align-items:flex-end"><a class="btn btn-primary" id="viewGlobe" href="/index.html" style="height:43px">View on globe</a></div>
+    </section>
+
+    <div class="result-meta"><span id="rankCount">Calculating rankings…</span><span id="rankSource"></span></div>
+    <section class="table-card glass">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Rank</th><th>Passport</th><th>Visa-free</th><th>Visa on arrival</th><th>Accessible score</th><th>eVisa / eTA</th><th>Visa required</th></tr></thead>
+          <tbody id="rankBody"><tr><td colspan="7"><div class="empty-state">Computing 199 × 199 visa rules…</div></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <p class="microcopy" style="margin:14px 3px 60px">Methodology: score = visa-free destinations (including numeric day allowances) + visa-on-arrival destinations. eVisas and eTAs require an authorisation before travel and are not included. Ties share a rank. Passport rankings describe dataset entries, not a legal guarantee of entry.</p>
+  </main>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/data.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/rankings.js"></script>
+</body>
+</html>

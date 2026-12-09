@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore visa-free travel on an interactive 3D Earth. Select any passport and see real visa requirements, rankings and policy updates.">
+  <meta name="theme-color" content="#04060d">
+  <title>VISA WORLD — Your passport. Every border. One planet.</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-pill" style="display:inline-flex"><i></i></span> Global visa intelligence</p>
+        <h1>Your passport.<br><span class="gradient-text">Every border.</span><br>One planet.</h1>
+        <p class="hero-sub">Spin the Earth and see where your passport can take you. Explore visa-free access, arrival visas, electronic authorisations and policy changes — all in one place.</p>
+      </div>
+      <aside class="hero-passport glass">
+        <span class="hp-label">Selected passport</span>
+        <div class="hp-main"><span class="hp-flag" id="hpFlag">🇲🇦</span><div><strong id="hpName">Morocco</strong><small id="hpCode">MA · Moroccan passport</small></div></div>
+        <div class="hp-rank"><span>Global access rank</span><strong id="hpRank">—</strong></div>
+      </aside>
+    </section>
+
+    <section class="dashboard container" aria-label="Visa world dashboard">
+      <div class="globe-card glass">
+        <div class="globe-toolbar">
+          <div class="search-wrap">
+            <label class="search-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+              <input id="globeSearch" type="search" placeholder="Search any destination…" autocomplete="off" aria-label="Search destinations">
+            </label>
+            <div class="search-results" id="globeSearchResults"></div>
+          </div>
+          <div class="globe-controls">
+            <button class="icon-btn" id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+            <button class="icon-btn" id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+            <button class="icon-btn" id="resetGlobe" title="Reset view" aria-label="Reset globe view">⌖</button>
+            <button class="icon-btn" id="rotateToggle" title="Pause rotation" aria-label="Toggle auto rotation">⟳</button>
+          </div>
+        </div>
+        <div id="globeViz" aria-label="Interactive 3D Earth showing visa requirements"></div>
+        <div class="globe-loading" id="globeLoading"><div class="loader-inner"><div class="loader-ring"></div><div id="loadingText">Mapping the world…</div></div></div>
+        <div class="globe-legend" aria-label="Visa status legend">
+          <span class="legend-item"><i class="legend-dot" style="--c:#22c55e"></i>Visa-free</span>
+          <span class="legend-item"><i class="legend-dot" style="--c:#eab308"></i>Visa on arrival</span>
+          <span class="legend-item"><i class="legend-dot" style="--c:#f97316"></i>eVisa / eTA</span>
+          <span class="legend-item"><i class="legend-dot" style="--c:#ef4444"></i>Visa required</span>
+          <span class="legend-item"><i class="legend-dot" style="--c:#3b82f6"></i>Your passport</span>
+        </div>
+        <span class="globe-hint">Drag to rotate · Scroll to zoom · Click a country</span>
+      </div>
+
+      <aside class="stats-panel glass">
+        <div class="stats-head">
+          <div><p class="eyebrow">Passport overview</p><h2 id="statsTitle">Morocco</h2></div>
+          <span class="stats-total" id="statsTotal">— destinations</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card" style="--accent:#22c55e"><span class="stat-icon">✦</span><strong class="stat-value" id="statVisaFree">—</strong><span class="stat-label">Visa-free</span></div>
+          <div class="stat-card" style="--accent:#eab308"><span class="stat-icon">⌖</span><strong class="stat-value" id="statVoa">—</strong><span class="stat-label">Visa on arrival</span></div>
+          <div class="stat-card" style="--accent:#f97316"><span class="stat-icon">↗</span><strong class="stat-value" id="statEvisa">—</strong><span class="stat-label">eVisa</span></div>
+          <div class="stat-card" style="--accent:#fb923c"><span class="stat-icon">ϟ</span><strong class="stat-value" id="statEta">—</strong><span class="stat-label">eTA</span></div>
+          <div class="stat-card" style="--accent:#ef4444"><span class="stat-icon">▣</span><strong class="stat-value" id="statRequired">—</strong><span class="stat-label">Visa required</span></div>
+          <div class="stat-card" style="--accent:#60a5fa"><span class="stat-icon">◎</span><strong class="stat-value" id="statAll">—</strong><span class="stat-label">Total covered</span></div>
+        </div>
+        <div class="stats-foot"><span id="statsSource">Loading source metadata…</span><a href="/about.html">Methodology</a></div>
+      </aside>
+    </section>
+
+    <section class="quick-section container">
+      <div class="section-head"><div><p class="eyebrow">Open doors</p><h2>Top visa-free destinations</h2></div><p id="quickSubtitle">Longest recorded stays for this passport</p></div>
+      <div class="quick-grid" id="quickGrid"></div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/data.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "source": "Passport Index community dataset (visualpharm fork, corrections from official consular sources)",
+  "sourceUrl": "https://github.com/visualpharm/visa-free-dataset",
+  "originalSource": "https://www.passportindex.org/",
+  "commit": "35da5299796680eb7c6a338c45784ef320dad54b",
+  "datasetDate": "2026-11-02",
+  "retrievedAt": "2026-12-09",
+  "license": "MIT",
+  "note": "Community-maintained open data. Rules are not individually verified against official government sources; confirm before travel."
+}
