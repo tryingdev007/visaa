@@ -219,8 +219,8 @@
   function init() {
     var config = global.VISA_WORLD_CONFIG || {};
     state.ready = Promise.all([
-      fetchJson("/data/visa-rules.json"),
-      fetchJson("/data/countries.json")
+      fetchJson("data/visa-rules.json"),
+      fetchJson("data/countries.json")
     ]).then(function (results) {
       state.rules = results[0].rules;
       state.meta = results[0].meta;

@@ -3,11 +3,11 @@
   "use strict";
 
   var NAV = [
-    { id: "home", href: "/index.html", label: "Home" },
-    { id: "explore", href: "/explore.html", label: "Explore" },
-    { id: "rankings", href: "/rankings.html", label: "Passport Rankings" },
-    { id: "updates", href: "/updates.html", label: "Visa Updates" },
-    { id: "about", href: "/about.html", label: "About" }
+    { id: "home", href: "index.html", label: "Home" },
+    { id: "explore", href: "explore.html", label: "Explore" },
+    { id: "rankings", href: "rankings.html", label: "Passport Rankings" },
+    { id: "updates", href: "updates.html", label: "Visa Updates" },
+    { id: "about", href: "about.html", label: "About" }
   ];
 
   var CATEGORY_GUIDANCE = {
@@ -99,9 +99,9 @@
         (item.id === active ? ' aria-current="page"' : "") + ">" + item.label + "</a>";
     }).join("");
 
-    var header = '\n<header class="site-header">\n  <div class="nav-shell">\n    <a class="brand" href="/index.html" aria-label="VISA WORLD home">\n      <span class="brand-mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke="url(#lg)" stroke-width="1.5"/><ellipse cx="20" cy="20" rx="8" ry="17" stroke="url(#lg)" stroke-width="1.2"/><path d="M3.5 20h33M7 12.5h26M7 27.5h26" stroke="url(#lg)" stroke-width="1.2"/><defs><linearGradient id="lg" x1="4" y1="4" x2="36" y2="36"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#f6c860"/></linearGradient></defs></svg></span>\n      <span class="brand-word">VISA <strong>WORLD</strong></span>\n    </a>\n    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>\n    <nav class="main-nav" id="mainNav">' + links + '</nav>\n    <div class="nav-actions">\n      <span class="live-pill" title="Data source status"><i></i><span id="dataModeLabel">Open data</span></span>\n      <label class="passport-picker"><span class="picker-label">Your passport</span>\n        <select id="globalPassport" aria-label="Select your passport" disabled><option>Loading…</option></select>\n      </label>\n    </div>\n  </div>\n</header>';
+    var header = '\n<header class="site-header">\n  <div class="nav-shell">\n    <a class="brand" href="index.html" aria-label="VISA WORLD home">\n      <span class="brand-mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke="url(#lg)" stroke-width="1.5"/><ellipse cx="20" cy="20" rx="8" ry="17" stroke="url(#lg)" stroke-width="1.2"/><path d="M3.5 20h33M7 12.5h26M7 27.5h26" stroke="url(#lg)" stroke-width="1.2"/><defs><linearGradient id="lg" x1="4" y1="4" x2="36" y2="36"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#f6c860"/></linearGradient></defs></svg></span>\n      <span class="brand-word">VISA <strong>WORLD</strong></span>\n    </a>\n    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>\n    <nav class="main-nav" id="mainNav">' + links + '</nav>\n    <div class="nav-actions">\n      <span class="live-pill" title="Data source status"><i></i><span id="dataModeLabel">Open data</span></span>\n      <label class="passport-picker"><span class="picker-label">Your passport</span>\n        <select id="globalPassport" aria-label="Select your passport" disabled><option>Loading…</option></select>\n      </label>\n    </div>\n  </div>\n</header>';
 
-    var footer = '\n<footer class="site-footer">\n  <div class="footer-shell">\n    <div><a class="brand footer-brand" href="/index.html"><span class="brand-word">VISA <strong>WORLD</strong></span></a>\n      <p>Visa intelligence for a borderless mindset. Built on open, sourced data.</p></div>\n    <div class="footer-links"><a href="/explore.html">Explore destinations</a><a href="/rankings.html">Rankings</a><a href="/updates.html">Policy updates</a><a href="/about.html">Methodology</a></div>\n    <p class="footer-note">Not legal or immigration advice. Visa rules change frequently and are not individually verified unless explicitly stated. Always confirm with official government sources before travel.</p>\n  </div>\n</footer>\n<dialog class="country-dialog" id="countryDialog" aria-label="Country visa information"><div id="countryDialogContent"></div></dialog>';
+    var footer = '\n<footer class="site-footer">\n  <div class="footer-shell">\n    <div><a class="brand footer-brand" href="index.html"><span class="brand-word">VISA <strong>WORLD</strong></span></a>\n      <p>Visa intelligence for a borderless mindset. Built on open, sourced data.</p></div>\n    <div class="footer-links"><a href="explore.html">Explore destinations</a><a href="rankings.html">Rankings</a><a href="updates.html">Policy updates</a><a href="about.html">Methodology</a></div>\n    <p class="footer-note">Not legal or immigration advice. Visa rules change frequently and are not individually verified unless explicitly stated. Always confirm with official government sources before travel.</p>\n  </div>\n</footer>\n<dialog class="country-dialog" id="countryDialog" aria-label="Country visa information"><div id="countryDialogContent"></div></dialog>';
 
     document.body.insertAdjacentHTML("afterbegin", header);
     document.body.insertAdjacentHTML("beforeend", footer);

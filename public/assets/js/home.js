@@ -244,7 +244,7 @@
     try {
       var results = await Promise.all([
         VisaData.ready(),
-        fetch("/data/countries.geojson").then(function (response) { if (!response.ok) throw new Error("GeoJSON unavailable"); return response.json(); })
+        fetch("data/countries.geojson").then(function (response) { if (!response.ok) throw new Error("GeoJSON unavailable"); return response.json(); })
       ]);
       updateStats();
       try {
@@ -253,7 +253,7 @@
         console.error(error);
         var ring = document.querySelector(".loader-ring");
         if (ring) ring.style.display = "none";
-        document.getElementById("loadingText").innerHTML = '3D view is unavailable in this browser. <a href="/explore.html" style="color:#60a5fa;text-decoration:underline">Browse all destinations →</a>';
+        document.getElementById("loadingText").innerHTML = '3D view is unavailable in this browser. <a href="explore.html" style="color:#60a5fa;text-decoration:underline">Browse all destinations →</a>';
       }
     } catch (error) {
       console.error(error);

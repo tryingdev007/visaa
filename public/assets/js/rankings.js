@@ -12,7 +12,7 @@
     document.getElementById("rankScore").textContent = own.score.toLocaleString();
     document.getElementById("rankVisaFree").textContent = own.visaFree.toLocaleString();
     document.getElementById("rankVoa").textContent = own.voa.toLocaleString();
-    document.getElementById("viewGlobe").href = "/index.html?passport=" + passport;
+    document.getElementById("viewGlobe").href = "index.html?passport=" + passport;
   }
 
   function render() {

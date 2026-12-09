@@ -77,7 +77,7 @@
     UI.mount("updates");
     try {
       await VisaData.ready();
-      var local = await fetch("/data/updates.json").then(function (response) { return response.json(); });
+      var local = await fetch("data/updates.json").then(function (response) { return response.json(); });
       var remote = VisaData.state.remoteUpdates;
       updates = remote && remote.length ? remote : local.updates;
       var countries = VisaData.allCountries().sort(function (a, b) { return a.name.localeCompare(b.name); });
